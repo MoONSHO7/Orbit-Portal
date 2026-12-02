@@ -50,7 +50,6 @@ local CLICK_SOUND_PATH = "Interface\\AddOns\\Orbit_Portal\\Audio\\switch-sound.o
 local Icon = {}
 addon.PortalIcon = Icon
 
--- MaskTexture extends Texture but rejects AddMaskTexture with an error; per-region flag dedupes adds.
 local function ApplyCircularMaskToCooldown(cooldown, mask)
     for _, region in pairs({ cooldown:GetRegions() }) do
         if
@@ -134,7 +133,6 @@ function Icon.Create(ctx)
 
     ApplyCircularMaskToCooldown(icon.cooldown, icon.cooldownMask)
 
-    -- SetCooldown materialises new texture regions; re-apply the mask after each call.
     local originalSetCooldown = icon.cooldown.SetCooldown
     icon.cooldown.SetCooldown = function(self, start, duration, ...)
         originalSetCooldown(self, start, duration, ...)
@@ -178,14 +176,12 @@ function Icon.Create(ctx)
     icon.border = icon:CreateTexture(nil, "OVERLAY")
     icon.border:SetPoint("CENTER")
 
-    -- Alpha only: SetScale is protected on secure buttons in combat.
     icon.appearAnim = icon:CreateAnimationGroup()
     icon.appearAnim:SetToFinalAlpha(true)
     icon.appearFade = icon.appearAnim:CreateAnimation("Alpha")
     icon.appearFade:SetFromAlpha(0)
     icon.appearFade:SetDuration(APPEAR_DURATION)
 
-    -- Right-click toggles favourite; the cast lives on type1, and the `down` gate stops the up-edge double-toggling.
     icon:SetScript("PreClick", function(self, button, down)
         if button == "RightButton" then
             if down then
@@ -200,7 +196,6 @@ function Icon.Create(ctx)
         if not down then
             return
         end
-        -- Random hearthstone re-roll before the cast: skip under lockdown, SetAttribute is protected.
         local data = self.portalData
         if data and data.type == "random_hearthstone" and data.availableHearthstones and not InCombatLockdown() then
             local available = data.availableHearthstones
@@ -349,7 +344,6 @@ function Icon.Configure(ctx, icon, data, index, paint)
         local elapsed = duration - data.cooldown
         local startTime = GetTime() - elapsed
 
-        -- Re-apply after Clear() wipes the flags on recycled icons.
         icon.cooldown:SetDrawSwipe(false)
         icon.cooldown:SetDrawEdge(true)
         icon.cooldown:SetUseCircularEdge(true)

@@ -147,7 +147,6 @@ function Navigation.Install(ctx)
 	searchFrame:SetScript("OnKeyUp", ApplyPropagation)
 	searchFrame:SetScript("OnChar", OnSearchChar)
 
-	-- An icon Hidden mid-hover never fires OnLeave, stranding this keyboard-capturing frame and eating every key.
 	searchFrame:SetScript("OnUpdate", function(self, elapsed)
 		self.pollElapsed = (self.pollElapsed or 0) + elapsed
 		if self.pollElapsed < HOVER_POLL_INTERVAL then
@@ -188,7 +187,6 @@ function Navigation.HideSearch()
 	if not searchFrame then
 		return
 	end
-	-- Release the key capture before hiding so a lingering frame (or the next show) never eats keyboard input.
 	if not InCombatLockdown() then
 		searchFrame:SetPropagateKeyboardInput(true)
 	end

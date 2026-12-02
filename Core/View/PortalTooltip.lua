@@ -50,7 +50,6 @@ function Tooltip.Show(ctx, anchor, data)
     if data.challengeModeID and data.category == "SEASONAL_DUNGEON" then
         GameTooltip:AddLine(" ")
 
-        -- M+ getters return secret values in combat; cache only non-secret reads and fall back to cache.
         local mapID = data.challengeModeID
         local intimeInfo, overtimeInfo = C_MythicPlus.GetSeasonBestForMap(mapID)
         local bestInfo = intimeInfo or overtimeInfo

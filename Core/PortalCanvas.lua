@@ -50,7 +50,6 @@ local function GetGlobalFontPath()
     return Services.GetFontPath()
 end
 
--- Cache only non-secret scores; a cached secret would throw at math.floor() time in combat.
 local function EnsureDungeonScoreCached(challengeModeID, mythicPlusCache)
     if not C_MythicPlus or not challengeModeID then
         return

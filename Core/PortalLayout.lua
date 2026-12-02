@@ -22,7 +22,6 @@ function Layout.NormalizeMaxVisible(maxVisible, totalItems)
     return math_max(3, math_min(maxVisible, totalItems or maxVisible))
 end
 
--- Min/max of sin(theta) over [-halfMax, halfMax]: when halfMax > pi/2 the peak at ±pi/2 hits ±1.
 local function SinRange(halfMax)
     if halfMax > math_pi / 2 then
         return -1, 1

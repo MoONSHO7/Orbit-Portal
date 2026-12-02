@@ -254,7 +254,6 @@ PD.CLASS = {
 
     { spellID = 556, name = "Astral Recall", class = "SHAMAN" },
 
-    -- Racial teleports — no class tag on purpose; C_SpellBook.IsSpellKnown limits each to its own race
     { spellID = 265225, name = "Mole Machine" },
     { spellID = 312370, name = "Make Camp" },
     { spellID = 312372, name = "Return to Camp" },

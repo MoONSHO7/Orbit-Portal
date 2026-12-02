@@ -1,7 +1,7 @@
 {
   "library": "LibOrbitUI-1.0",
   "apiMajor": 1,
-  "apiMinor": 18,
+  "apiMinor": 20,
   "source": "Orbit-Libs/LibOrbitUI/LibOrbitUI-1.0",
   "files": {
     "Libs/LibOrbitUI-1.0/Addon/Addon.lua": "2a0bdc950b49d61ea9036d969890b5611851c8b2672e6989eca8232eba460235",
@@ -37,9 +37,9 @@
     "Libs/LibOrbitUI-1.0/Config/Widgets/ConfigSlider.lua": "961d07b06a2ee38ced2db3bff0f86e25ae9b0cc22a3a971fd2558a7177ab8cb6",
     "Libs/LibOrbitUI-1.0/Config/Widgets/ConfigValueSwatch.lua": "ea72fe17e39c271a1f5a0af8944cbbbb0e5f5b6705217f7d2f666eb083b2e4c8",
     "Libs/LibOrbitUI-1.0/Config/Widgets/ScrollBar.lua": "612ed29932fb296ac08609e5c748c12c3d6da8db3ce8d94609058184f013beeb",
-    "Libs/LibOrbitUI-1.0/Core/Bootstrap.lua": "33914acb62ae1c21eb664d8bfa08c29b4e75972ed71b86fa4b8be26ae35c70bc",
+    "Libs/LibOrbitUI-1.0/Core/Bootstrap.lua": "427f531e2729b72efbb7059c014da4070cc93a01b3f1922fdb7b35222ce2c8c2",
     "Libs/LibOrbitUI-1.0/Core/Callbacks.lua": "33f13478112284d94d76b8aa2dda1799568a4b4202a6a6e2714f63c9be4b4cf5",
-    "Libs/LibOrbitUI-1.0/Core/Client.lua": "b73107d0423959277ba03977593f5a577a34e2a5de783695adc6faf56175214f",
+    "Libs/LibOrbitUI-1.0/Core/Client.lua": "cc041104d756fc181891e49e1a137c7054bbe8adea468443ab40a3b5eb3c2314",
     "Libs/LibOrbitUI-1.0/Core/Context.lua": "bd5800fd9211599e78266ed1379b17518761f5c3819c84da546a38708adb25b0",
     "Libs/LibOrbitUI-1.0/Core/Controller.lua": "169005cf2c2e5d37ea32acec46b03c0f18bbf67b9a614b3997c26e14a2760aa6",
     "Libs/LibOrbitUI-1.0/Core/EscapeClose.lua": "6f1d0b6fc77ef60c040db42a6a38d25f0e470d5c368a1d9194556b254c160913",
@@ -47,7 +47,7 @@
     "Libs/LibOrbitUI-1.0/Core/Runtime.lua": "96c19b6137bf7da4775ea250d8f8cf8e7399ea5a907dc90b5570ac333fab37cd",
     "Libs/LibOrbitUI-1.0/Core/SettingsStore.lua": "5a0cc1445e196717b6174c2e3679658b1416cd6bfc340085696f2c0958c97074",
     "Libs/LibOrbitUI-1.0/Core/Throttle.lua": "824a507ffc2a57fe522695d9bc0f8d7c65fd007072906428cf2dabdbbb6bd287",
-    "Libs/LibOrbitUI-1.0/LibOrbitUI-1.0.xml": "4cf0273744a7b785d47654beff4e087e11095db38b426a9389b6374d00fb3fc2",
+    "Libs/LibOrbitUI-1.0/LibOrbitUI-1.0.xml": "9e9c1838f78653dffb5961d9dcc61d3f8b18f798d4e4501add2932bb8260b28d",
     "Libs/LibOrbitUI-1.0/LICENSE": "f19da59dd2ca4bc21e43f7eb3eac0e34a76e85358479e137c143816117941d89",
     "Libs/LibOrbitUI-1.0/Movement/EditSession.lua": "84c506da7345de23108791de26316bf4380feb8f17838fac09908ea2fc26bfa4",
     "Libs/LibOrbitUI-1.0/Movement/Geometry.lua": "2fb2ae5e717be0bf9bb627d726aa5f5b829e6b2584bd9793f465f13e2af6a920",
@@ -60,6 +60,7 @@
     "Libs/LibOrbitUI-1.0/Rendering/Assets/orbit-key-shift.tga": "543fd82f14599985ae5482089e7d819ce096950d52c7a96a48fd03b63e036d7c",
     "Libs/LibOrbitUI-1.0/Rendering/ColorCurve.lua": "6cc40ee1fbb4fe7d8af71b2205c41561141579b85450eb6ff9226d4058418287",
     "Libs/LibOrbitUI-1.0/Rendering/GridMath.lua": "dcb4c6ab3a4e204420987090c6bad65571db6b8bde0f87a7cbb317e2a785f5af",
+    "Libs/LibOrbitUI-1.0/Rendering/NavigationArrow.lua": "245740bbd60afecef141657ca8bd57b855507c13f06170ef874d5a4ec58440e3",
     "Libs/LibOrbitUI-1.0/Rendering/Pixel.lua": "56678291219d8e3dfb3c9b0b0f3afc909029d8bc401f1ae6ad2c5ffa2bda5d6a",
     "Libs/LibOrbitUI-1.0/Rendering/Text.lua": "f0d2021d80d8495ff2d30d2eb41ebf875e923e7e38350e9ccc3d85d5155eb9c0",
     "Libs/LibOrbitUI-1.0/Rendering/TextPosition.lua": "da94abb3922b9049e8937c5cfd39a39f5c3061eecc2487c9091014501d5954d6",
@@ -67,5 +68,5 @@
     "Libs/LibOrbitUI-1.0/Rendering/TooltipClick.lua": "e9b0eada19d53293a2851735ea302e824316d96e2dd0085202bf87c87938299c",
     "Localization/Generated.lua": "fd8b6bd0158a2b2898db940163edcddff63bf76a6c7ae4207527f84b962f8790"
   },
-  "contentRevision": "15bb7fd7f4acd112871403cf16eecef4cc8c5dc9c9d68242ad9eae5f827f7185"
+  "contentRevision": "d152aa5ade866c8f0d7fc928e29949ca06009f79bbeb79faae978d25b6876cb7"
 }

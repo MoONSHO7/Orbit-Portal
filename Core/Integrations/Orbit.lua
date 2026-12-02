@@ -51,7 +51,6 @@ function Services.ApplyTimerOverrides(region, overrides, size, path)
 end
 
 function Services.ApplyTextPosition(region, parent, position, anchor, x, y)
-    -- The ring sits outside the icon, so INSET records measure from the icon edge exactly as the Canvas preview does.
     Orbit.Skin:SetCanvasBorderInset(parent, 0)
     Engine.PositionUtils.ApplyTextPosition(region, parent, position, anchor, x, y)
 end

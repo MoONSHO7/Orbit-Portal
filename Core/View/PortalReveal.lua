@@ -69,7 +69,6 @@ end
 
 -- [ TWEEN DRIVER ] ----------------------------------------------------------------------------------------------------
 local function UpdateTween(self, elapsed)
-    -- content parents secure icons, so never move it under lockdown — stop and let OnRepaint re-assert post-combat.
     if InCombatLockdown() or not addon.PortalCombat.CanInteract() then
         self:Hide()
         return

@@ -17,12 +17,10 @@ local function IsToyUsable(itemID)
     return C_ToyBox.IsToyUsable(itemID)
 end
 
--- GetItemCount excludes worn gear, so equipped teleport rings, cloaks, and tabards need a separate ownership check.
 local function HasItem(itemID)
     return C_Item.GetItemCount(itemID) > 0 or C_Item.IsEquippedItem(itemID)
 end
 
--- GetItemInfo returns nil until the item cache populates; the placeholder resolves on the next refresh.
 local function GetItemDetails(itemID)
     local _, _, _, _, icon = C_Item.GetItemInfoInstant(itemID)
     local name = C_Item.GetItemInfo(itemID) or L.PLU_PORTAL_ITEM_FALLBACK_F:format(itemID)
@@ -103,7 +101,6 @@ function Items.ScanHearthstones()
     return results
 end
 
--- ToyBox owns Engineering rank and specialization checks before the Professions UI initializes.
 function Items.ScanCategory(categoryData, category)
     local results = {}
     for _, data in ipairs(categoryData or {}) do

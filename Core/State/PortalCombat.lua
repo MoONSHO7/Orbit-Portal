@@ -24,7 +24,6 @@ function Combat.UpdateState(ctx)
     local inCombatOrEncounter = InCombatLockdown() or C_InstanceEncounter.IsEncounterInProgress()
 
     if inCombatOrEncounter then
-        -- The frame's secure visibility driver owns combat hiding; encounter-only suppression remains legal here.
         if not InCombatLockdown() then
             frame:Hide()
         end

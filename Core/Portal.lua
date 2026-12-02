@@ -71,7 +71,6 @@ local frame
 local runtimeStartPending, refreshPending = false, false
 local hadActiveCooldowns = false
 
--- Keep the native gameplay owner in Portal's load context before Orbit invokes the hosted lifecycle.
 Plugin.eventFrame = CreateFrame("Frame")
 
 local state = {
@@ -190,7 +189,6 @@ local function CreatePortalFrame()
 
     ctx.frame = frame
 
-    -- IsMouseOver ignores hit-rect insets, so re-expand the test rect by the same pad to match the enlarged trigger.
     local function IsCursorOverFrame()
         return frame:IsMouseOver(HOVER_HIT_INSET, -HOVER_HIT_INSET, -HOVER_HIT_INSET, HOVER_HIT_INSET)
     end

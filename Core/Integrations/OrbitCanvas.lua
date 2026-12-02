@@ -23,7 +23,6 @@ local function SavedOverrides(positions, key)
     return positions[key] and positions[key].overrides or {}
 end
 
--- Live paints these colours after its overrides, so the replicas repeat that order instead of keeping the source white.
 local function PaintPreviewTextColors(components, positions)
     local score = components.DungeonScore
     if score and not Services.ApplyTextColorOverride(score.visual, SavedOverrides(positions, "DungeonScore")) then
