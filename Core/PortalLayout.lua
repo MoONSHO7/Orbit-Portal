@@ -10,6 +10,9 @@ local math_max = math.max
 local math_sin = math.sin
 local math_cos = math.cos
 local math_pi = math.pi
+local math_ceil = math.ceil
+local HALF_PI = math_pi / 2
+local TWO_PI = math_pi * 2
 
 local Layout = {}
 addon.PortalLayout = Layout
@@ -22,52 +25,49 @@ function Layout.NormalizeMaxVisible(maxVisible, totalItems)
     return math_max(3, math_min(maxVisible, totalItems or maxVisible))
 end
 
-local function SinRange(halfMax)
-    if halfMax > math_pi / 2 then
-        return -1, 1
-    end
-    local s = math_sin(halfMax)
-    return -s, s
+local function Reaches(low, high, angle)
+    return angle + math_ceil((low - angle) / TWO_PI) * TWO_PI <= high
 end
 
-function Layout.CalculatePosition(displayIndex, maxVisible, iconSize, spacing, compactness)
-    local segment = iconSize + spacing
-    local linearAxial = displayIndex * segment + iconSize / 2
+-- The sine's extremes over [low, high], so the frame holds the whole arc and not only its icons.
+local function SinRange(low, high)
+    local a, b = math_sin(low), math_sin(high)
+    return Reaches(low, high, -HALF_PI) and -1 or math_min(a, b), Reaches(low, high, HALF_PI) and 1 or math_max(a, b)
+end
+
+local function Arc(maxVisible, iconSize, spacing, compactness, turn)
+    local sweep = compactness * TWO_PI * (maxVisible - 1) / maxVisible
+    local first = turn - sweep / 2
+    return (maxVisible - 1) * (iconSize + spacing) / sweep, first, first + sweep
+end
+
+function Layout.CalculatePosition(displayIndex, maxVisible, iconSize, spacing, compactness, turn)
     if compactness <= 0.001 or maxVisible < 2 then
-        return linearAxial, 0
+        return displayIndex * (iconSize + spacing) + iconSize / 2, 0
     end
-    local totalLength = (maxVisible - 1) * segment
-    local thetaMax = compactness * 2 * math_pi * (maxVisible - 1) / maxVisible
-    local radius = totalLength / thetaMax
-    local t = displayIndex / (maxVisible - 1)
-    local theta = (2 * t - 1) * thetaMax / 2
-    local x = radius * math_sin(theta)
-    local y = radius * (math_cos(theta) - math_cos(thetaMax / 2))
-    local minSin = SinRange(thetaMax / 2)
-    local xMin = radius * minSin
-    return (x - xMin) + iconSize / 2, y
+    local radius, first, last = Arc(maxVisible, iconSize, spacing, compactness, turn)
+    local theta = first + displayIndex / (maxVisible - 1) * (last - first)
+    local axialLow = SinRange(first, last)
+    local perpLow = SinRange(first + HALF_PI, last + HALF_PI)
+    return radius * (math_sin(theta) - axialLow) + iconSize / 2, radius * (math_cos(theta) - perpLow)
 end
 
-function Layout.CalculatePerpExtent(maxVisible, iconSize, spacing, compactness)
+function Layout.CalculatePerpExtent(maxVisible, iconSize, spacing, compactness, turn)
     if compactness <= 0.001 or maxVisible < 2 then
         return 0
     end
-    local totalLength = (maxVisible - 1) * (iconSize + spacing)
-    local thetaMax = compactness * 2 * math_pi * (maxVisible - 1) / maxVisible
-    local radius = totalLength / thetaMax
-    return radius * (1 - math_cos(thetaMax / 2))
+    local radius, first, last = Arc(maxVisible, iconSize, spacing, compactness, turn)
+    local low, high = SinRange(first + HALF_PI, last + HALF_PI)
+    return radius * (high - low)
 end
 
-function Layout.CalculateAxialExtent(maxVisible, iconSize, spacing, compactness)
-    local segment = iconSize + spacing
+function Layout.CalculateAxialExtent(maxVisible, iconSize, spacing, compactness, turn)
     if compactness <= 0.001 or maxVisible < 2 then
-        return (maxVisible - 1) * segment + iconSize
+        return (maxVisible - 1) * (iconSize + spacing) + iconSize
     end
-    local totalLength = (maxVisible - 1) * segment
-    local thetaMax = compactness * 2 * math_pi * (maxVisible - 1) / maxVisible
-    local radius = totalLength / thetaMax
-    local minSin, maxSin = SinRange(thetaMax / 2)
-    return radius * (maxSin - minSin) + iconSize
+    local radius, first, last = Arc(maxVisible, iconSize, spacing, compactness, turn)
+    local low, high = SinRange(first, last)
+    return radius * (high - low) + iconSize
 end
 
 function Layout.ResolveFadeAmount(fadeAmount)

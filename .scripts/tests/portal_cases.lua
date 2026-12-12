@@ -288,7 +288,62 @@ if scenario ~= "legacy" then
     Boot.ResetPosition()
     Check(Plugin.frame:GetPoint() == "LEFT", "reset restores the default anchor point")
 end
-local tabs = addon.PortalSchema.Tabs(Plugin, ctx)
+local refreshed = 0
+local tabs = addon.PortalSchema.Tabs(Plugin, ctx, {
+    Write = function(key, value)
+        Plugin:SetSetting(1, key, value)
+        return true
+    end,
+    Refresh = function()
+        refreshed = refreshed + 1
+    end,
+})
+local curve, rotate = tabs[1].controls[4], tabs[1].controls[5]
+Check(
+    curve.key == "Compactness"
+        and rotate.key == "Rotation"
+        and rotate.min == -180
+        and rotate.max == 180
+        and rotate.step == 5
+        and rotate.default == 0
+        and rotate.formatter(-45) == "-45\194\176",
+    "Rotate follows Curve in degrees"
+)
+Check(rotate.disabled() and rotate.disabledReason == addon.L.PLU_PORTAL_ROTATE_NEEDS_CURVE, "Rotate waits for Curve")
+curve.onDragStart()
+curve.onChange(40)
+curve.onChange(60)
+Check(Plugin:GetSetting(1, "Compactness") == 60 and refreshed == 0, "a Curve drag never redraws the tab")
+curve.onDragStop()
+Check(refreshed == 1 and not rotate.disabled(), "letting go of a Curve that left zero frees Rotate")
+curve.onChange(80)
+Check(refreshed == 1, "a Curve that stays curved keeps the tab")
+curve.onChange(0)
+Check(refreshed == 2 and rotate.disabled(), "a straight run greys Rotate again")
+local Layout = addon.PortalLayout
+local function Close(a, b)
+    return math.abs(a - b) < 1e-6
+end
+Check(Layout.CalculateAxialExtent(9, 32, 5, 0, 1) == 8 * 37 + 32, "a straight run never turns")
+local arcLength, arcDepth = Layout.CalculateAxialExtent(9, 32, 5, 0.5, 0), Layout.CalculatePerpExtent(9, 32, 5, 0.5, 0)
+Check(
+    Close(Layout.CalculateAxialExtent(9, 32, 5, 0.5, math.pi), arcLength)
+        and Close(Layout.CalculatePerpExtent(9, 32, 5, 0.5, math.pi), arcDepth),
+    "a half turn keeps the arc's frame"
+)
+for slot = 0, 8 do
+    local axial, perp = Layout.CalculatePosition(slot, 9, 32, 5, 0.5, 0)
+    local turnedAxial, turnedPerp = Layout.CalculatePosition(slot, 9, 32, 5, 0.5, math.pi)
+    Check(Close(turnedAxial, arcLength - axial) and Close(turnedPerp, arcDepth - perp), "a half turn mirrors the arc")
+    local standingAxial, standingPerp = Layout.CalculatePosition(slot, 9, 32, 5, 0.5, math.pi / 2)
+    Check(
+        standingAxial >= 16 - 1e-6
+            and standingAxial <= Layout.CalculateAxialExtent(9, 32, 5, 0.5, math.pi / 2) - 16 + 1e-6
+            and standingPerp >= -1e-6
+            and standingPerp <= Layout.CalculatePerpExtent(9, 32, 5, 0.5, math.pi / 2) + 1e-6,
+        "a quarter turn keeps every icon inside the frame"
+    )
+end
 Check(tabs[1].id == "layout" and tabs[2].id == "appearance" and tabs[3].id == "behaviours", "canonical tab order")
 for _, tab in ipairs(tabs) do
     Check(tab.scopeText == addon.L.CFG_SETTINGS_SCOPE_LAYOUT, "tab scope visible in standalone settings")

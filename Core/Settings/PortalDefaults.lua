@@ -9,6 +9,7 @@ addon.PortalDefaults = {
     EnableKeyboardSearch = true,
     FadeEffect = 0,
     Compactness = 0,
+    Rotation = 0,
     Animation = 0,
     Favorites = {},
     EnabledCategories = {},

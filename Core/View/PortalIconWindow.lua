@@ -65,6 +65,11 @@ function IconWindow.Repaint(ctx)
     local orientation = Services.DetectOrientation(frame)
     maxVisible = Layout.NormalizeMaxVisible(maxVisible, totalItems)
     local compactness = plugin:GetSetting(1, "Compactness") / 100
+    -- Top and right edges mirror the arc on screen, so their turn flips to stay clockwise.
+    local turn = math.rad(plugin:GetSetting(1, "Rotation"))
+    if orientation == "TOP" or orientation == "RIGHT" then
+        turn = -turn
+    end
     local iconPoolIndex = 0
 
     local paint = {
@@ -106,7 +111,7 @@ function IconWindow.Repaint(ctx)
             Canvas.ApplyIconComponents(icon, data, state.mythicPlusCache, data.displayGroup == "FAVORITE", paint)
 
             local axialPos, arcOffset =
-                Layout.CalculatePosition(displayIndex, maxVisible, iconSize, spacing, compactness)
+                Layout.CalculatePosition(displayIndex, maxVisible, iconSize, spacing, compactness, turn)
             icon.stableCenterPos = axialPos
             PositionIconForOrientation(icon, frame.content, arcOffset, axialPos, iconSize, orientation)
 
@@ -117,8 +122,9 @@ function IconWindow.Repaint(ctx)
         end
     end
 
-    local frameLength = math_max(Layout.CalculateAxialExtent(maxVisible, iconSize, spacing, compactness), iconSize)
-    local perpExtent = Layout.CalculatePerpExtent(maxVisible, iconSize, spacing, compactness)
+    local frameLength =
+        math_max(Layout.CalculateAxialExtent(maxVisible, iconSize, spacing, compactness, turn), iconSize)
+    local perpExtent = Layout.CalculatePerpExtent(maxVisible, iconSize, spacing, compactness, turn)
     local frameThickness = iconSize + perpExtent + Pixel:Multiple(FRAME_THICKNESS_PAD, frameScale)
 
     if orientation == "TOP" or orientation == "BOTTOM" then

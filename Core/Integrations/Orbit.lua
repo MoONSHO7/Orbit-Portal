@@ -157,7 +157,19 @@ end
 
 function Bridge.RenderSettings(plugin, dialog, systemFrame, ctx)
     local builder = Engine.SchemaBuilder
-    local tabs = addon.PortalSchema.Tabs(plugin, ctx)
+    local context = Orbit.VariantService:CaptureContext(plugin, 1)
+    local tabs = addon.PortalSchema.Tabs(plugin, ctx, {
+        Write = function(key, value)
+            if not Orbit.VariantService:WriteSetting(plugin, 1, key, value, context) then
+                return false
+            end
+            plugin:ApplySettings(systemFrame)
+            return true
+        end,
+        Refresh = function()
+            dialog.orbitTabCallback()
+        end,
+    })
     local labels = {}
     for _, tab in ipairs(tabs) do
         labels[#labels + 1] = tab.label

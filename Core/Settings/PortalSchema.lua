@@ -2,6 +2,8 @@ local _, addon = ...
 local L = addon.L
 local Schema = {}
 addon.PortalSchema = Schema
+local ROTATION_LIMIT, ROTATION_STEP = 180, 5
+local DEGREES_FORMAT = "%d\194\176"
 
 local function Slider(key, label, minimum, maximum, step, formatter)
     return {
@@ -51,7 +53,42 @@ local function ComponentControl(plugin, ctx, key, label)
     }
 end
 
-function Schema.Tabs(plugin, ctx)
+-- Crossing zero greys or frees Rotate, so the host redraws the tab, but only once a Curve drag lets go.
+local function CurveControls(plugin, host)
+    local curve = Slider("Compactness", L.PLU_PORTAL_CURVE, 0, 100, 1)
+    local rotate = Slider("Rotation", L.PLU_PORTAL_ROTATE, -ROTATION_LIMIT, ROTATION_LIMIT, ROTATION_STEP, function(v)
+        return DEGREES_FORMAT:format(v)
+    end)
+    local dragging, pending = false, false
+    local function Settle()
+        if pending and not dragging then
+            pending = false
+            host.Refresh()
+        end
+    end
+    curve.onChange = function(value)
+        local straight = plugin:GetSetting(1, "Compactness") == 0
+        if host.Write("Compactness", value) then
+            pending = pending or straight ~= (value == 0)
+            Settle()
+        end
+    end
+    curve.onDragStart = function()
+        dragging = true
+    end
+    curve.onDragStop = function()
+        dragging = false
+        Settle()
+    end
+    rotate.disabled = function()
+        return plugin:GetSetting(1, "Compactness") == 0
+    end
+    rotate.disabledReason = L.PLU_PORTAL_ROTATE_NEEDS_CURVE
+    return curve, rotate
+end
+
+function Schema.Tabs(plugin, ctx, host)
+    local curve, rotate = CurveControls(plugin, host)
     return {
         {
             id = "layout",
@@ -63,7 +100,8 @@ function Schema.Tabs(plugin, ctx)
                     return v .. "px"
                 end),
                 Slider("MaxVisible", L.PLU_PORTAL_MAX_VISIBLE, 3, 21, 2),
-                Slider("Compactness", L.PLU_PORTAL_CURVE, 0, 100, 1),
+                curve,
+                rotate,
             },
         },
         {

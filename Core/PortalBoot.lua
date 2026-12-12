@@ -129,7 +129,15 @@ function Boot.ShowSettings()
         return
     end
     if not dialog then
-        local tabs = addon.PortalSchema.Tabs(Plugin, ctx)
+        local tabs = addon.PortalSchema.Tabs(Plugin, ctx, {
+            Write = function(key, value)
+                Plugin:SetSetting(1, key, value)
+                return true
+            end,
+            Refresh = function()
+                dialog:Refresh()
+            end,
+        })
         local controls = tabs[1].controls
         table.insert(controls, 1, {
             type = "checkbox",

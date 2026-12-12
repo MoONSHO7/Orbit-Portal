@@ -14,7 +14,10 @@ leaving the data untouched, for any store whose `version` is not 1 or whose `pro
 missing; `Get` returns the default when the stored value fails `IsValid`, copying tables; `Set` asserts validity and
 stores a copy; `Reset` wipes the profile. `PortalSchema.lua` returns Layout, Appearance, Behaviour and Categories for both
 renderers: Orbit's `Bridge.RenderSettings` feeds them to `SchemaBuilder` and `Engine.Config`, and
-`PortalBoot.ShowSettings` feeds them to `UI.Config.CreateDialog` after inserting the Enabled control. Component
+`PortalBoot.ShowSettings` feeds them to `UI.Config.CreateDialog` after inserting the Enabled control. Each renderer
+passes `Tabs` a `Write`/`Refresh` pair: Curve writes through it and redraws the tab once a drag across zero ends, so
+Rotation (greyed while Curve is 0) follows. `PortalLayout.lua` turns the arc about its centre, flipped on top and right
+edges to stay clockwise, inside a frame that holds the whole arc. Component
 checkboxes rewrite the `DisabledComponents` list; the categories tab is built lazily from
 `PortalScanner:GetOrderedList()` counts and omits `FAVORITE` and empty categories. `PortalCommands.lua` handles `scan`:
 it clears `state.mythicPlusCache`, refreshes when interaction is allowed and prints the localized result.

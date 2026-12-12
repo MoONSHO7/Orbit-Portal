@@ -9,6 +9,7 @@ local NUMBER_RULES = {
     MaxVisible = { 3, 21, 2 },
     FadeEffect = { 0, 100, 5 },
     Compactness = { 0, 100, 1 },
+    Rotation = { -180, 180, 5 },
     Animation = { 0, 2, 1 },
 }
 local POINTS = {

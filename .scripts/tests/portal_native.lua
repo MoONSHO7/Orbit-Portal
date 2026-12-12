@@ -868,6 +868,16 @@ if scenario == "legacy" then
                 return false
             end,
         },
+        VariantService = {
+            CaptureContext = function(_, plugin, index)
+                return { plugin = plugin, systemIndex = index }
+            end,
+            WriteSetting = function(_, plugin, index, key, value, context)
+                assert(context.plugin == plugin and context.systemIndex == index, "a write left its captured context")
+                plugin:SetSetting(index, key, value)
+                return true
+            end,
+        },
         GetTheme = function()
             return nil
         end,
