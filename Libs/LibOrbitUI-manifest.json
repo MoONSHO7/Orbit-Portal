@@ -64,9 +64,9 @@
     "Libs/LibOrbitUI-1.0/Rendering/Pixel.lua": "56678291219d8e3dfb3c9b0b0f3afc909029d8bc401f1ae6ad2c5ffa2bda5d6a",
     "Libs/LibOrbitUI-1.0/Rendering/Text.lua": "f0d2021d80d8495ff2d30d2eb41ebf875e923e7e38350e9ccc3d85d5155eb9c0",
     "Libs/LibOrbitUI-1.0/Rendering/TextPosition.lua": "da94abb3922b9049e8937c5cfd39a39f5c3061eecc2487c9091014501d5954d6",
-    "Libs/LibOrbitUI-1.0/Rendering/Tooltip.lua": "9ff7f528a33df5d05fadd4308dc8ebcd6e1e0d97e98e0b28d464439cf60e3b72",
+    "Libs/LibOrbitUI-1.0/Rendering/Tooltip.lua": "8adf5b2177e1db69db153bae185477d89276271fff9af37f33b49ec054e8c287",
     "Libs/LibOrbitUI-1.0/Rendering/TooltipClick.lua": "e9b0eada19d53293a2851735ea302e824316d96e2dd0085202bf87c87938299c",
     "Localization/Generated.lua": "fd8b6bd0158a2b2898db940163edcddff63bf76a6c7ae4207527f84b962f8790"
   },
-  "contentRevision": "d152aa5ade866c8f0d7fc928e29949ca06009f79bbeb79faae978d25b6876cb7"
+  "contentRevision": "7a3a2f7b076940e673201b107cb0e44b6d1407292e70f404a2dd2efb40d1dbd2"
 }
